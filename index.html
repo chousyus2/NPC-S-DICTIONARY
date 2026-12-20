@@ -14,6 +14,7 @@
   --main:#395886; --sub:#B1C9EF; --point:#638ECB;
   --on-main:#fff; --main-soft:#e8edf1; --main-line:#9fb0bf; --sub-soft:#eef2f5;
   --ink:#1E3347; --paper:#F0F3FA; --bg:#D5DEEF; --gray:#B1C9EF; --gray2:#CCD3E0;
+  --line:#CCD3E0; --line2:#A3B6CA; --t1:#1E3347; --t2:#405974; --t3:#5E7591; --t4:#899FBC;
   --name:#4a4a4a;
   --mono:'Courier Prime','Nanum Gothic Coding',monospace;
   --ko:'Pretendard','Nanum Gothic Coding',sans-serif;
@@ -22,7 +23,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg)}
 body{
-  font-family:var(--ko); color:#1E3347; min-height:100vh;
+  font-family:var(--ko); color:var(--t1); min-height:100vh;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   padding-bottom:60px;
 }
@@ -30,18 +31,18 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 
 /* ===== top menubar (retro mac/win style) ===== */
 .menubar{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;justify-content:space-between;
-  height:44px;background:#F0F3FA;border-bottom:2.6px solid var(--ink);font-family:'Pretendard',sans-serif;font-size:16px;font-weight:500}
+  height:44px;background:var(--paper);border-bottom:2.6px solid var(--ink);font-family:'Pretendard',sans-serif;font-size:16px;font-weight:500}
 .menus{display:flex;align-items:stretch;padding-left:8px}
 .menu{position:relative;display:flex}
 .menu>button,.menu>.etc{padding:0 18px;display:flex;align-items:center;letter-spacing:-.1px}
 .menu>.etc{cursor:default;user-select:none}
-.menu.open>button{background:#395886;color:#fff}
-.drop{display:none;position:absolute;left:0;top:100%;margin-top:2.6px;min-width:230px;background:#F0F3FA;border:2.6px solid var(--ink);
+.menu.open>button{background:var(--main);color:#fff}
+.drop{display:none;position:absolute;left:0;top:100%;margin-top:2.6px;min-width:230px;background:var(--paper);border:2.6px solid var(--ink);
   box-shadow:9px 9px 0 var(--ink);font-size:15.5px}
 .menu.open .drop{display:block}
 .drop button{display:flex;justify-content:space-between;align-items:center;gap:26px;width:100%;text-align:left;padding:9px 16px}
 .drop button kbd{font-family:inherit;font-size:14.5px;letter-spacing:1px}
-.drop button:hover{background:#395886;color:#fff}
+.drop button:hover{background:var(--main);color:#fff}
 .drop hr{border:none;border-top:2.6px solid var(--ink);margin:0}
 .wctl{display:flex;gap:18px;align-items:center}
 .menubar>.wctl{padding-right:18px;gap:9px}
@@ -70,7 +71,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .opt .tbtn:hover{background:var(--ink);color:#fff}
 .opt .tbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .opt .rst{margin-top:12px;justify-content:center;border:2.4px solid var(--ink);font-size:13px;font-weight:700;padding:7px 0}
-.opt small{display:block;font-size:11.5px;color:#5E7591;margin-top:8px;line-height:1.5;word-break:keep-all}
+.opt small{display:block;font-size:11.5px;color:var(--t3);margin-top:8px;line-height:1.5;word-break:keep-all}
 
 /* NPC banner */
 .banner{display:none;margin-top:22px;border:2.4px solid var(--ink);border-radius:8px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);background:var(--gray2);aspect-ratio:16/6;position:relative;cursor:grab;touch-action:none}
@@ -82,14 +83,14 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .cats button+button{border-left:2.6px solid var(--ink)}
 .cats button.on{background:var(--ink);color:#fff}
 .pane{display:none}.pane.on{display:block}
-.imgprev{aspect-ratio:16/6;border:2.4px dashed #899FBC;border-radius:6px;display:grid;place-items:center;color:#899FBC;font-size:13px;margin-bottom:12px;overflow:hidden;background:#F0F3FA}
+.imgprev{aspect-ratio:16/6;border:2.4px dashed var(--t4);border-radius:6px;display:grid;place-items:center;color:var(--t4);font-size:13px;margin-bottom:12px;overflow:hidden;background:var(--paper)}
 .imgprev canvas{width:100%;height:100%;display:block}
 .opt .upbtn{position:relative;justify-content:center;border:2.4px solid var(--ink);font-size:13.5px;font-weight:700;padding:8px 0;margin-bottom:12px;overflow:hidden;background:var(--paper)}
 .opt .upbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .sl{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;margin:6px 0}
 .sl span{width:52px;flex:none}
 .sl input{flex:1;margin:0!important}
-.sl em{font-style:normal;font-family:var(--mono);font-size:11.5px;width:38px;text-align:right;color:#405974}
+.sl em{font-style:normal;font-family:var(--mono);font-size:11.5px;width:38px;text-align:right;color:var(--t2)}
 .btn2{display:flex;gap:8px;margin-top:10px}
 .btn2 button{flex:1;justify-content:center;border:2.4px solid var(--ink);font-size:12.5px;font-weight:700;padding:7px 0}
 .sw-on{display:flex!important;justify-content:space-between!important;align-items:center;font-size:13px;font-weight:700;padding:4px 0 10px!important}
@@ -103,8 +104,8 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .win{background:var(--paper);border:2.6px solid var(--ink);border-radius:12px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;margin-bottom:34px}
 .tbar{height:34px;background:var(--gray);border-bottom:2.6px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 14px}
 .tbar .ttl{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;gap:8px;min-width:0}
-.tbar .ttl i{width:12px;height:12px;border-radius:50%;background:var(--main);border:2px solid var(--ink);flex:none}
-.tbar .ttl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar .ttl i{width:12px;height:12px;border-radius:50%;background:var(--point);border:2px solid var(--ink);flex:none}
+.tbar .ttl b{color:var(--name);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbar .wctl{gap:10px}
 .tbar .ic-min{width:16px;height:2.5px;margin-top:10px}
 .tbar .ic-max{width:14px;height:13px;border-width:2.2px}
@@ -113,15 +114,15 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .wbody{display:flex}
 .wmain{flex:1;min-width:0;padding:26px 28px 30px}
 .scroll{width:26px;flex:none;border-left:2.6px solid var(--ink);background:var(--gray2);position:relative}
-.scroll:after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:96px;border-radius:0 0 7px 7px;background:var(--gray);border:2.4px solid var(--ink);border-top:none}
+.scroll:after{content:"";position:absolute;left:3px;right:3px;top:6px;height:150px;border-radius:7px;background:var(--gray);border:2.4px solid var(--ink)}
 
 /* ===== dictionary header ===== */
 .dhead{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
 .logo{font-family:var(--ko);font-weight:800;font-size:25px;letter-spacing:-.5px;padding-bottom:12px;white-space:nowrap}
-.logo small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:#5E7591;margin-bottom:2px}
+.logo small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--t3);margin-bottom:2px}
 .sbox{flex:1;min-width:260px}
 .stabs{display:flex}
-.stabs button{padding:8px 18px;font-size:13px;font-weight:700;background:var(--gray2);color:#405974;border:2px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0;margin-right:-2px}
+.stabs button{padding:8px 18px;font-size:13px;font-weight:700;background:var(--gray2);color:var(--t2);border:2px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0;margin-right:-2px}
 .stabs button.on{background:var(--main);color:var(--on-main);position:relative;z-index:1}
 .sfield{display:flex;border:2.6px solid var(--ink);border-radius:0 8px 8px 8px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 var(--ink)}
 .sfield input{flex:1;min-width:0;border:none;outline:none;padding:12px 14px;font-family:var(--ko);font-size:18px;font-weight:600;background:transparent}
@@ -131,60 +132,60 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .adv:active,.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .rule{height:3px;background:var(--ink);margin:24px -28px 0}
 
-.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1.5px solid #CCD3E0;flex-wrap:wrap}
-.dnav .tabs{display:flex;flex-wrap:wrap;align-items:center;font-size:14px;color:#1E3347}
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.dnav .tabs{display:flex;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--t1)}
 .dnav .tabs button{padding:4px 12px;position:relative}
-.dnav .tabs button+button:before{content:"";position:absolute;left:0;top:7px;height:13px;width:1px;background:#A3B6CA}
+.dnav .tabs button+button:before{content:"";position:absolute;left:0;top:7px;height:13px;width:1px;background:var(--line2)}
 .dnav .tabs button.on{font-weight:800;color:var(--main);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .tools{display:flex;gap:4px}
-.tools button{width:28px;height:26px;border:1.6px solid #A3B6CA;font-family:Georgia,serif;font-weight:700;color:#899FBC;display:grid;place-items:center;background:#fff}
+.tools button{width:28px;height:26px;border:1.6px solid var(--line2);font-family:Georgia,serif;font-weight:700;color:var(--t4);display:grid;place-items:center;background:#fff}
 .tools button.on{border-color:var(--main);color:var(--main);border-width:2px}
-.tools .pr{margin-left:6px;color:#405974}
+.tools .pr{margin-left:6px;color:var(--t2)}
 
 /* ===== entry ===== */
 .entry{padding-top:22px;font-size:calc(15px * var(--fs))}
 .erow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--main);border:1.5px solid var(--main-line);padding:2px 7px;border-radius:2px;background:#fff}
 .stars{color:var(--point);font-size:17px;letter-spacing:1px;margin-left:6px;vertical-align:middle}
-.stars .off{color:#CCD3E0}
-.save{display:flex;align-items:center;gap:6px;font-size:13px;color:#405974}
-.save .plus{width:19px;height:19px;border-radius:50%;background:#A3B6CA;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.stars .off{color:var(--line)}
+.save{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2)}
+.save .plus{width:19px;height:19px;border-radius:50%;background:var(--line2);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
 .save.on .plus{background:var(--main);color:var(--on-main)}
-.hw{font-family:var(--ko);font-weight:800;font-size:calc(42px * var(--fs));letter-spacing:-1.5px;margin:14px 0 8px;color:#1E3347;word-break:keep-all}
-.pos{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#405974;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:8px;letter-spacing:0}
-.gloss{font-size:calc(16px * var(--fs));line-height:1.6;color:#1E3347;word-break:keep-all}
+.hw{font-family:var(--ko);font-weight:800;font-size:calc(42px * var(--fs));letter-spacing:-1.5px;margin:14px 0 8px;color:var(--t1);word-break:keep-all}
+.pos{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--t2);padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+.gloss{font-size:calc(16px * var(--fs));line-height:1.6;color:var(--t1);word-break:keep-all}
 .gloss b{font-weight:700;margin-right:2px}
-.pron{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:#405974;flex-wrap:wrap}
-.pron em{font-style:normal;color:#1E3347}
+.pron{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--t2);flex-wrap:wrap}
+.pron em{font-style:normal;color:var(--t1)}
 .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1.5px solid #CCD3E0;border-radius:20px;font-size:13px;font-weight:700;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border:1.5px solid var(--line);border-radius:20px;font-size:13px;font-weight:700;background:#fff}
 .chip .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
 .chip.spk{cursor:pointer}
 .chip.spk:hover{border-color:var(--main)}
-.hr{height:1px;background:#D5DEEF;margin:20px 0}
+.hr{height:1px;background:var(--bg);margin:20px 0}
 .conj{display:flex;gap:10px 30px;flex-wrap:wrap;font-size:13.5px}
 .conj .lab{color:var(--main);font-weight:700;width:64px;flex:none}
-.conj .it{color:#5E7591}
-.conj .it b{color:#1E3347;font-weight:600;margin-left:4px}
+.conj .it{color:var(--t3)}
+.conj .it b{color:var(--t1);font-weight:600;margin-left:4px}
 .conjwrap{display:flex;gap:12px}
 
 .sec{margin-top:30px}
 .sec h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
-.sec h3 span{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:#899FBC;font-weight:700}
+.sec h3 span{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--t4);font-weight:700}
 .sec h3:before{content:"";width:9px;height:9px;background:var(--main);border:1.5px solid var(--ink)}
-.mean{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #CCD3E0;line-height:1.65;word-break:keep-all}
+.mean{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);line-height:1.65;word-break:keep-all}
 .mean:last-child{border-bottom:none}
 .mean .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--main);color:var(--on-main);font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
 .ex{padding:12px 0 12px 14px;border-left:3px solid var(--sub);margin-bottom:10px;background:linear-gradient(90deg,var(--sub-soft),transparent 70%)}
 .ex p{font-weight:600;line-height:1.6;word-break:keep-all}
 .ex p mark{background:none;color:var(--name);font-weight:800;text-decoration:underline;text-decoration-color:var(--point);text-decoration-thickness:2px;text-underline-offset:3px}
-.ex small{display:block;color:#5E7591;font-size:13px;margin-top:4px;line-height:1.5}
+.ex small{display:block;color:var(--t3);font-size:13px;margin-top:4px;line-height:1.5}
 .syn{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px}
-.syn .lab{font-weight:800;margin-right:8px;color:#405974}
+.syn .lab{font-weight:800;margin-right:8px;color:var(--t2)}
 .syn a{color:var(--main);text-decoration:underline;text-underline-offset:3px;margin-right:8px;cursor:pointer}
 .info{width:100%;border-collapse:collapse;font-size:14px}
-.info th{width:110px;text-align:left;font-weight:700;color:#405974;background:#F0F3FA;padding:10px 12px;border:1.5px solid #CCD3E0}
-.info td{padding:10px 12px;border:1.5px solid #CCD3E0;background:#fff;word-break:keep-all}
+.info th{width:110px;text-align:left;font-weight:700;color:var(--t2);background:var(--paper);padding:10px 12px;border:1.5px solid var(--line)}
+.info td{padding:10px 12px;border:1.5px solid var(--line);background:#fff;word-break:keep-all}
 .nm{color:var(--name);font-weight:700}
 
 /* color circle */
@@ -197,9 +198,9 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .swl{flex:1;min-width:200px}
 .sw{display:flex;align-items:center;gap:10px;padding:6px 0;font-family:var(--mono);font-weight:700;font-size:14px;cursor:pointer}
 .sw .c{width:28px;height:28px;border-radius:50%;border:2.2px solid var(--ink)}
-.sw .k{width:58px;color:#899FBC;font-size:11px;letter-spacing:1px}
+.sw .k{width:58px;color:var(--t4);font-size:11px;letter-spacing:1px}
 .sw:hover .h{text-decoration:underline}
-.cmean{margin-top:8px;font-size:13px;color:#405974;line-height:1.55;word-break:keep-all}
+.cmean{margin-top:8px;font-size:13px;color:var(--t2);line-height:1.55;word-break:keep-all}
 
 
 /* ===== modals ===== */
@@ -221,8 +222,8 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;transition:.25s;z-index:99;
   background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;padding:10px 18px;border-radius:6px}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.empty{padding:30px 0;text-align:center;color:#899FBC;font-size:14px;line-height:1.7}
-.foot{text-align:center;font-family:var(--mono);font-size:11.5px;color:#899FBC;letter-spacing:1px}
+.empty{padding:30px 0;text-align:center;color:var(--t4);font-size:14px;line-height:1.7}
+.foot{text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--t4);letter-spacing:1px}
 
 @media (max-width:640px){
   .menubar{height:42px;font-size:14.5px}
@@ -234,7 +235,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
   .wrap{padding:22px 12px 0}
   .wmain{padding:20px 16px 24px}
   .rule{margin:20px -16px 0}
-  .scroll{width:18px} .scroll:after{left:2px;right:2px}
+  .scroll{width:18px} .scroll:after{content:"";position:absolute;left:3px;right:3px;top:6px;height:150px;border-radius:7px;background:var(--gray);border:2.4px solid var(--ink)}
   .hw{font-size:calc(34px * var(--fs))}
   .logo{font-size:21px;padding-bottom:0}
   .dhead{gap:14px}
@@ -362,7 +363,7 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
 <div class="ov" id="m-paste"><div class="win">
   <div class="tbar"><div class="ttl"><i></i><b>PASTE_RESULT.exe</b></div><div class="wctl xbtn" onclick="closeM()"><span class="ic-min"></span><span class="ic-max"></span><span class="ic-x"></span></div></div>
   <div class="mbody">
-    <p style="font-size:13px;color:#405974;margin-bottom:10px">답변 전체를 그대로 붙여넣어도 돼요. <b>[DICTIONARY] ~ [/DICTIONARY]</b> 부분만 찾아서 사전에 반영합니다.</p>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:10px">답변 전체를 그대로 붙여넣어도 돼요. <b>[DICTIONARY] ~ [/DICTIONARY]</b> 부분만 찾아서 사전에 반영합니다.</p>
     <textarea id="pasteTa" placeholder="[DICTIONARY]&#10;메인컬러: #......&#10;표제어: ...&#10;...&#10;[/DICTIONARY]"></textarea>
   </div>
   <div class="acts"><button class="btn" onclick="pasteClip()">클립보드에서 가져오기</button><button class="btn" onclick="closeM()">취소</button><button class="btn pri" onclick="applyPaste()">사전에 반영</button></div>
@@ -380,9 +381,6 @@ button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
   <div class="acts"><button class="btn pri" onclick="closeM()">확인</button></div>
 </div></div>
 
-  <div class="mbody" id="fileBody"></div>
-  <div class="acts"><button class="btn pri" onclick="closeM()">닫기</button></div>
-</div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -437,28 +435,33 @@ const OOC = `*[OOC: 진행 중인 RP 일시 중단. 직전에 진행된 '유행�
 
 /* ================= SAMPLE ================= */
 const SAMPLE = `[DICTIONARY]
-메인컬러: #395886
-서브컬러: #B1C9EF
-포인트컬러: #638ECB
-컬러 의미: 늘 단정한 정장만 입는 팀장의 깊은 블루, 그 옆에서 사무실 공기를 풀어 주는 신입의 맑은 하늘빛, 그리고 둘 사이에만 조용히 번지는 선명한 파랑.
-표제어: 서태건하다
-발음: [서태건하다]
-품사: 동사 · 사내 은어
-유행도: 4
-사용 조직: 일원 홀딩스 (법무팀 발 → 전사 확산)
-당사자: 서태건
-최초 유포자: 법무팀 막내 대리
+메인컬러: #8B1E24
+서브컬러: #F6E6D8
+포인트컬러: #E6B83A
+컬러 의미: 레드 존의 상징이자 레오의 깊고 진중한 사랑을 뜻하는 크림슨 레드(#8B1E24), 두 사람이 나누는 따스한 일상을 담은 크림 베이지(#F6E6D8), 그리고 플로렌스의 금색 눈동자와 프리지아 향기를 상징하는 골드 옐로우(#E6B83A)를 선정했다.
+표제어: 디카페인 타르트
+발음: [디카페인 타르트]
+품사: 명사 · 사내 은어
+유행도: 5
+사용 조직: 레드 존(RED ZONE), LA 본부 1층 라운지 및 전 부서
+당사자: 레오 바렌티
+최초 유포자: 단테 로마노 및 한재이(J)
 뜻:
-1. 표정 하나 바꾸지 않고 정해진 원칙대로만 일을 처리하다.
-2. 겉으로는 무심한 척하면서 특정한 한 사람만 티 나게 챙기다.
-3. 챙겨 준 사실을 들키면 업무상 필요했다고 끝까지 우기다.
-활용형: 동사형 서태건하다 / 명사형 서태건함 / 형용사형 서태건스럽다 / 피동형 서태건당하다
-유의어: 츤데레 결재, 무표정 배려
-반의어: 대놓고 챙기기
+
+겉으로는 쿨하고 무심한 어른인 척하지만, 속으로는 좋아하는 상대에게 안달이 나서 온갖 치밀하고 귀여운 수작을 부리는 행위.
+사내 복지나 우연을 가장해 특정인에게 티 나게 호의를 베풀거나 애정을 과시하는 일.
+(확장) 꾀병이나 은근한 어리광을 부려 연인의 다정한 보살핌을 유도하는 고도의 연애 전략.
+활용형: 동사형 디카페인 타르트하다 / 관용구형 디카페인 타르트 각 잡다 / 명사형 디카페인 타르트질
+유의어: 빈 컵 잠복, 사내 복지 위장, 꾀병 무릎베개
+반의어: 직진 고백, 철벽, 칼퇴근 포기
 예문:
-- 오늘도 신입 자리에만 캔커피 있던데? 완전 서태건했네. / 탕비실에서 마케팅팀 대리가 법무팀 대리에게
-- 팀장님, 혹시 지금 서태건하시는 중이세요? / 회의실에서 우산을 하나만 챙겨 나오는 팀장을 보고 신입이
-- 나 어제 남친한테 서태건당함. 아무 말 없이 약 사다 놓고 감. / 전사 익명 게시판 댓글
+나 이번 주말에 여자친구한테 완벽하게 디카페인 타르트 각 잡아야 된단 말이야. / C급 게이트 브리핑을 마친 신입 레이더가 보상금으로 연인에게 호의를 베풀 계획을 세우며 한 말.
+어이, 신입! 지금 뭐 하는 거야, 디카페인 타르트라도 찍고 있어? / 한재이(J)가 자판기 앞에서 빈 머그컵을 들고 서성이던 수습 핸들러를 타박하며 한 말.
+야, 영감탱이. 또 디카페인 타르트 하러 가냐? 그 조그만 컵 챙기는 거 잊지 마라. / 단테 로마노가 점심시간에 라운지를 지나가는 레오 바렌티의 등 뒤를 향해 비릿하게 웃으며 던진 말.
+탄생 배경: 레오 바렌티가 플로렌스 로세티를 짝사랑하던 시절, 마음을 숨긴 채 에너지 드링크 자판기 앞에서 빈 머그컵을 들고 잠복하거나 4번가 베이커리의 생딸기 타르트를 사내 복지인 척 전 직원에게 돌린 사건에서 유래했다. 본인은 완벽한 알리바이라고 믿었으나 단테 로마노의 직설적인 지적과 한재이의 말실수로 모든 비밀이 만천하에 드러났다. 이후 연인이 된 뒤에도 디카페인 커피와 타르트, 꾀병 무릎베개 등 그의 사랑꾼 행보가 이어지면서 레드 존 내부에서 하나의 전설적인 연애 기법으로 자리 잡았다.
+확산 경로: 1층 라운지 고백 사건 목격자들 → 단테 로마노와 한재이의 입소문 → 사내 익명 게시판(레드 존 대나무숲) 용어 사전 등재 → 신입 레이더 및 전 직원 일상어 정착
+당사자 반응: 일주일 내내 직원들이 자신을 보며 킬킬거리는 것을 수상하게 여긴 레오가 플로렌스에게 물었으나 웃음으로 얼버무려지자, 직접 집무실 문을 잠그고 사내 익명 게시판을 검색해 진실을 알아냈다. 처음에는 얼굴과 목덜미가 새빨개질 정도로 극심한 수치심을 느끼며 게시판을 폭파하려 했으나, 결국 그 작전 덕분에 플로렌스를 얻었으니 자신이 최종 승자라는 결론에 도달했다. 직후 1층 라운지에 직접 4번가 생딸기 타르트 세 상자와 프리지아 텀블러를 들고 나타나 당당하게 유행어의 창시자임을 인정하며 뻔뻔하게 상황을 역전시켰다.
+후일담: 레오가 통 크게 쏜 생딸기 타르트 덕분에 레드 존 내부에서는 '위대한 디카페인 타르트'에 대한 찬양이 한층 더 뜨거워졌다. 다만 사내 게시판에 꾀병 무릎베개 루머를 흘린 익명3을 색출하기 위해 한재이의 연차가 취소되어 비명이 울려 퍼졌으며, 정작 유행어의 원인이 된 플로렌스는 레오와 함께 타르트를 나누어 먹으며 즐거운 저녁 시간을 보냈다.
 [/DICTIONARY]`;
 
 /* ================= PARSER ================= */
@@ -486,6 +489,22 @@ function mix(h, w, t){ const a=rgb(h), b=rgb(w); return '#'+a.map((v,i)=>Math.ro
 function lum(h){ const c = rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}); return .2126*c[0]+.7152*c[1]+.0722*c[2]; }
 function setColors(main, sub, point){
   const r = document.documentElement.style;
+  /* 메인·서브·포인트로 사이트 전체 팔레트 자동 생성 */
+  let sb = sub; while(lum(sb) < .62) sb = mix(sb,'#ffffff',.25);      // 서브는 항상 밝게
+  const ink   = lum(main) > .18 ? mix(main,'#000000',.62) : mix(main,'#000000',.35);   // 테두리·그림자
+  const tx    = mix(ink,'#1f1f1f',.72);                                  // 본문 글자(거의 무채색)
+  const P = {
+    '--ink': ink,
+    '--bg': mix(mix(sb,main,.10),'#ffffff',.12),                          // 페이지 배경
+    '--paper': mix(sb,'#ffffff',.80),                                     // 창 내부
+    '--gray': mix(sb,main,.22),                                           // 타이틀바·스크롤바
+    '--gray2': mix(sb,'#ffffff',.40),                                     // 비활성 탭
+    '--line': mix(mix(sb,main,.12),'#ffffff',.25),                        // 구분선
+    '--line2': mix(sb,main,.35),
+    '--t1': tx, '--t2': mix(tx,'#8a8a8a',.35), '--t3': mix(tx,'#9a9a9a',.55), '--t4': mix(mix(sb,main,.4),'#9a9a9a',.4)
+  };
+  Object.entries(P).forEach(([k,v])=>r.setProperty(k,v));
+  BGC = P['--bg'];
   r.setProperty('--main', main); r.setProperty('--sub', sub); r.setProperty('--point', point);
   r.setProperty('--on-main', lum(main) > .45 ? '#1b1b1b' : '#ffffff');
   r.setProperty('--main-soft', mix(main,'#ffffff',.86));
@@ -495,7 +514,7 @@ function setColors(main, sub, point){
 }
 
 /* ================= RENDER ================= */
-let D = {}, saved = false, OV = {}, CUR = {};
+let BGC = '#D5DEEF', D = {}, saved = false, OV = {}, CUR = {};
 const lines = s => String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const para = s => esc(s||'—').replace(/\n/g,'<br>');
 function hash(s){ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))>>>0; return h; }
@@ -521,7 +540,7 @@ function hlWord(s){
 }
 
 function render(){
-  const main = OV.main || hex(D['메인컬러'],'#395886'), sub = hex(D['서브컬러'],'#B1C9EF'), point = OV.point || hex(D['포인트컬러'],'#638ECB');
+  const main = OV.main || hex(D['메인컬러'],'#8B1E24'), sub = hex(D['서브컬러'],'#F6E6D8'), point = OV.point || hex(D['포인트컬러'],'#E6B83A');
   CUR = {main, point};
   setColors(main, sub, point);
   const hw = (D['표제어']||'유행어').trim();
@@ -661,7 +680,7 @@ async function saveImg(){
   toast('이미지를 만드는 중…');
   try{
     await document.fonts.ready;
-    const c = await html2canvas(document.getElementById('capture'), {scale:2, backgroundColor:'#D5DEEF', useCORS:true});
+    const c = await html2canvas(document.getElementById('capture'), {scale:2, backgroundColor:BGC, useCORS:true});
     const a = document.createElement('a'); a.download = (D['표제어']||'dictionary') + '_유행어사전.png'; a.href = c.toDataURL('image/png'); a.click();
     toast('🖼 이미지를 저장했어요');
   }catch(e){ toast('이미지 저장에 실패했어요'); }
