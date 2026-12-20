@@ -551,6 +551,7 @@ function hlWord(s){
 function render(){
   const main = OV.main || hex(D['메인컬러'],'#8B1E24'), sub = hex(D['서브컬러'],'#F6E6D8'), point = OV.point || hex(D['포인트컬러'],'#E6B83A');
   CUR = {main, point};
+  const pm = hex(D['메인컬러'],'#8B1E24'), ps = sub, pp = hex(D['포인트컬러'],'#E6B83A');  // 페어 컬러는 OOC 원본 고정
   setColors(main, sub, point);
   const hw = (D['표제어']||'유행어').trim();
   const lv = Math.max(1, Math.min(5, parseInt(String(D['유행도']||'').replace(/[^\d]/g,'')) || (String(D['유행도']||'').match(/★/g)||[]).length || 3));
@@ -595,11 +596,11 @@ function render(){
     <section class="sec" data-s="color">
       <h3>페어 컬러 <span>COLOR CIRCLE</span></h3>
       <div class="cc">
-        <div class="venn"><i onclick="copyHex('${main}')" title="${main}"></i><i onclick="copyHex('${sub}')" title="${sub}"></i><i onclick="copyHex('${point}')" title="${point}"></i></div>
+        <div class="venn"><i style="background:${pm}" onclick="copyHex('${pm}')" title="${pm}"></i><i style="background:${ps}" onclick="copyHex('${ps}')" title="${ps}"></i><i style="background:${pp}" onclick="copyHex('${pp}')" title="${pp}"></i></div>
         <div class="swl">
-          <div class="sw" onclick="copyHex('${main}')"><span class="c" style="background:${main}"></span><span class="k">MAIN</span><span class="h">${main}</span></div>
-          <div class="sw" onclick="copyHex('${sub}')"><span class="c" style="background:${sub}"></span><span class="k">SUB</span><span class="h">${sub}</span></div>
-          <div class="sw" onclick="copyHex('${point}')"><span class="c" style="background:${point}"></span><span class="k">POINT</span><span class="h">${point}</span></div>
+          <div class="sw" onclick="copyHex('${pm}')"><span class="c" style="background:${pm}"></span><span class="k">MAIN</span><span class="h">${pm}</span></div>
+          <div class="sw" onclick="copyHex('${ps}')"><span class="c" style="background:${ps}"></span><span class="k">SUB</span><span class="h">${ps}</span></div>
+          <div class="sw" onclick="copyHex('${pp}')"><span class="c" style="background:${pp}"></span><span class="k">POINT</span><span class="h">${pp}</span></div>
           ${D['컬러 의미']?`<p class="cmean">${para(D['컬러 의미'])}</p>`:''}
         </div>
       </div>
